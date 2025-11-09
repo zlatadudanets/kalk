@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Простой калькулятор стоимости</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        .calculator {
+            border: 2px solid #333;
+            padding: 20px;
+            border-radius: 10px;
+            background: #f9f9f9;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        select, input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .equals {
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .result {
+            background: #4CAF50;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            border-radius: 5px;
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .error {
+            background: #f44336;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            border-radius: 5px;
+            margin-top: 10px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <h2>Калькулятор стоимости</h2>
+        
+        <select id="product">
+            <option value="500">Хлеб - 100 руб</option>
+            <option value="800">Молоко - 150 руб</option>
+            <option value="1200">Сыр - 200 руб</option>
+            <option value="2000">Мясо - 300 руб</option>
+            <option value="300">Яйца - 80 руб</option>
+        </select>
+        
+        <input type="number" id="quantity" placeholder="Количество" min="1" value="1">
+        
+        <div class="equals">=</div>
+        
+        <div class="result" id="result">500 руб</div>
+        <div class="error" id="error">Ошибка: количество не может быть 0!</div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const productSelect = document.getElementById('product');
+            const quantityInput = document.getElementById('quantity');
+            const resultDiv = document.getElementById('result');
+            const errorDiv = document.getElementById('error');
+            
+            function calculate() {
+                const quantity = parseInt(quantityInput.value);
+                
+                if (quantity === 0 || isNaN(quantity)) {
+                    errorDiv.style.display = 'block';
+                    resultDiv.style.display = 'none';
+                    return;
+                }
+                
+                if (quantity < 0) {
+                    errorDiv.textContent = 'Ошибка: количество не может быть отрицательным!';
+                    errorDiv.style.display = 'block';
+                    resultDiv.style.display = 'none';
+                    return;
+                }
+                
+                const price = parseInt(productSelect.value);
+                const total = price * quantity;
+                
+                errorDiv.style.display = 'none';
+                resultDiv.style.display = 'block';
+                resultDiv.textContent = total + ' руб';
+            }
+            
+            // Расчет при изменении значений
+            productSelect.addEventListener('change', calculate);
+            quantityInput.addEventListener('input', calculate);
+            
+            // Первоначальный расчет
+            calculate();
+        });
+    </script>
+</body>
+</html>
